@@ -17,8 +17,24 @@ use Magento\Ui\DataProvider\SearchResultFactory;
  */
 class AsyncEventDataProvider extends DataProvider
 {
+    /**
+     * @var array
+     */
     private array $loadedData = [];
 
+    /**
+     * @param string $name
+     * @param string $primaryFieldName
+     * @param string $requestFieldName
+     * @param ReportingInterface $reporting
+     * @param SearchCriteriaBuilder $searchCriteriaBuilder
+     * @param RequestInterface $request
+     * @param FilterBuilder $filterBuilder
+     * @param GetListQuery $getListQuery
+     * @param SearchResultFactory $searchResultFactory
+     * @param array $meta
+     * @param array $data
+     */
     public function __construct(
         $name,
         $primaryFieldName,

@@ -8,9 +8,16 @@ use \MageOS\AsyncEvents\Service\AsyncEvent\NotifierFactoryInterface;
 
 class Notifiers implements \Magento\Framework\Data\OptionSourceInterface
 {
-    public function __construct(private readonly NotifierFactoryInterface $notifierFactory) {}
+    /**
+     * @param NotifierFactoryInterface $notifierFactory
+     */
+    public function __construct(private readonly NotifierFactoryInterface $notifierFactory)
+    {
+    }
 
     /**
+     * List the notification sinks available for subscriptions.
+     *
      * @return array[]
      */
     public function toOptionArray()

@@ -16,6 +16,12 @@ use Magento\Framework\Api\SearchResultsInterfaceFactory;
  */
 class GetListQuery
 {
+    /**
+     * @param CollectionProcessorInterface $collectionProcessor
+     * @param AsyncEventCollectionFactory $entityCollectionFactory
+     * @param SearchCriteriaBuilder $searchCriteriaBuilder
+     * @param SearchResultsInterfaceFactory $searchResultFactory
+     */
     public function __construct(
         private readonly CollectionProcessorInterface  $collectionProcessor,
         private readonly AsyncEventCollectionFactory   $entityCollectionFactory,
@@ -25,7 +31,10 @@ class GetListQuery
     }
 
     /**
-     * Get AsyncEvent list by search criteria.
+     * Get the subscriptions matching the search criteria.
+     *
+     * @param SearchCriteriaInterface|null $searchCriteria
+     * @return SearchResultsInterface
      */
     public function execute(?SearchCriteriaInterface $searchCriteria = null): SearchResultsInterface
     {

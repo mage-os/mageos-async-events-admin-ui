@@ -15,6 +15,11 @@ use Psr\Log\LoggerInterface;
  */
 class SaveCommand
 {
+    /**
+     * @param LoggerInterface $logger
+     * @param AsyncEventResource $resource
+     * @param EncryptorInterface $encryptor
+     */
     public function __construct(
         private readonly LoggerInterface    $logger,
         private readonly AsyncEventResource $resource,
@@ -23,8 +28,10 @@ class SaveCommand
     }
 
     /**
-     * Save AsyncEvent.
+     * Save the subscription and return its ID.
      *
+     * @param AsyncEventInterface $asyncEvent
+     * @return int
      * @throws CouldNotSaveException
      */
     public function execute(AsyncEventInterface $asyncEvent): int
