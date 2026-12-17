@@ -26,10 +26,27 @@ class Save extends Action implements HttpPostActionInterface
      */
     public const ADMIN_RESOURCE = 'MageOS_AsyncEvents::async_events_create';
 
+    /**
+     * @var DataPersistorInterface
+     */
     private DataPersistorInterface $dataPersistor;
+
+    /**
+     * @var SaveCommand
+     */
     private SaveCommand $saveCommand;
+
+    /**
+     * @var AsyncEventInterfaceFactory
+     */
     private AsyncEventInterfaceFactory $asyncEventFactory;
 
+    /**
+     * @param Context $context
+     * @param DataPersistorInterface $dataPersistor
+     * @param SaveCommand $saveCommand
+     * @param AsyncEventInterfaceFactory $entityDataFactory
+     */
     public function __construct(
         Context                    $context,
         DataPersistorInterface     $dataPersistor,

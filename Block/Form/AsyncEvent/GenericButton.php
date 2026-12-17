@@ -12,9 +12,19 @@ use Magento\Framework\UrlInterface;
  */
 class GenericButton
 {
+    /**
+     * @var UrlInterface
+     */
     private UrlInterface $urlBuilder;
+
+    /**
+     * @var RequestInterface
+     */
     private RequestInterface $request;
 
+    /**
+     * @param Context $context
+     */
     public function __construct(
         Context $context
     ) {
@@ -22,13 +32,23 @@ class GenericButton
         $this->request = $context->getRequest();
     }
 
+    /**
+     * Get the subscription ID from the request, or zero for a new subscription.
+     */
     public function getSubscriptionId(): int
     {
         return (int)$this->request->getParam('subscription_id');
     }
 
     /**
-     * Wrap button specific options to settings array
+     * Build the button settings for the subscription form.
+     *
+     * @param string $label
+     * @param string $class
+     * @param string $onclick
+     * @param array $dataAttribute
+     * @param int $sortOrder
+     * @return array
      */
     protected function wrapButtonSettings(
         string $label,
@@ -46,6 +66,13 @@ class GenericButton
         ];
     }
 
+    /**
+     * Build the admin URL for a button action.
+     *
+     * @param string $route
+     * @param array $params
+     * @return string
+     */
     protected function getUrl(string $route, array $params = []): string
     {
         return $this->urlBuilder->getUrl($route, $params);

@@ -23,6 +23,13 @@ class AsyncEventBlockActions extends Column
      */
     private const EDIT_URL_PATH = 'async_events/events/edit';
 
+    /**
+     * @param ContextInterface $context
+     * @param UiComponentFactory $uiComponentFactory
+     * @param UrlInterface $urlBuilder
+     * @param array $components
+     * @param array $data
+     */
     public function __construct(
         ContextInterface   $context,
         UiComponentFactory $uiComponentFactory,
@@ -38,6 +45,12 @@ class AsyncEventBlockActions extends Column
         );
     }
 
+    /**
+     * Add an edit action to each row with a subscription ID.
+     *
+     * @param array $dataSource
+     * @return array
+     */
     public function prepareDataSource(array $dataSource): array
     {
         if (isset($dataSource['data']['items'])) {
@@ -73,8 +86,7 @@ class AsyncEventBlockActions extends Column
         string  $label,
         ?string $dialogTitle = null,
         ?string $dialogMessage = null
-    ): array
-    {
+    ): array {
         $data = [
             'href' => $url,
             'label' => $label,
